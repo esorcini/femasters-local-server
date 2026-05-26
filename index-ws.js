@@ -22,7 +22,7 @@ wss.on('connection', function connection(ws) {
    
   wss.broadcast(`--> Current visitors: ${numClients}`);
 
-  ws.readyState === ws.OPEN ? ws.send('Welcome to the server!') : null;
+  ws.readyState === ws.OPEN ? ws.send('Welcome to the server via websocket!') : null;
 
   ws.on('close', function close() {
     wss.broadcast(`--> Current visitors: ${numClients}`);
